@@ -4,7 +4,7 @@ import os
 import urllib.request
 
 API_KEY = os.getenv("GEMINI_API_KEY")
-MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 
 story = {
     "title": "Alex a ztracený klíč",
