@@ -72,7 +72,8 @@ req = urllib.request.Request(
     data=json.dumps(payload).encode("utf-8"),
     headers={
         "Content-Type": "application/json",
-        "Authorization": f"Bearer {API_KEY}"
+        "Authorization": f"Bearer {API_KEY}",
+"User-Agent": "ai-3d-stories/1.0",
     },
     method="POST"
 )
