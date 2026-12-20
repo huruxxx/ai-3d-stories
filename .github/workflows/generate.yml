@@ -24,7 +24,7 @@ jobs:
 
       - name: Generate story
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: python story.py
 
       - name: Save generated story
