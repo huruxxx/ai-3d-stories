@@ -231,7 +231,7 @@ for attempt in range(1, MAX_ATTEMPTS + 1):
             ).replace(API_KEY, "***")
         )
 
-        if error.code not in (408, 429, 500, 502, 503, 504):
+        if error.code not in (400, 408, 429, 500, 502, 503, 504):
             raise
 
         if attempt == MAX_ATTEMPTS:
