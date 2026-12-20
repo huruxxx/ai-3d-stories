@@ -75,7 +75,8 @@ for attempt in range(1, MAX_ATTEMPTS + 1):
         break
 
     except urllib.error.HTTPError as error:
-        print(f"HTTP chyba: {error.code}")
+       
+        print(error.read().decode("utf-8", errors="replace").replace(API_KEY, "***"))
 
         if error.code not in (408, 429, 500, 502, 503, 504):
             raise
