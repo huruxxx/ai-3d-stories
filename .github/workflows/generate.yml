@@ -27,6 +27,17 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: python story.py
 
+      - name: Install Edge TTS
+        run: pip install edge-tts
+
+      - name: Generate Czech voice
+        run: python voice.py
+
+      - name: Upload generated audio
+        uses: actions/upload-artifact@v4
+        with:
+          name: czech-dubbing
+          path: audio/
       - name: Save generated story
         run: |
           git config user.name "github-actions[bot]"
