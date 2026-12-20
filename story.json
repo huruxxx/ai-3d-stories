@@ -1,5 +1,97 @@
 {
-  "title": "Poslední světlo",
-  "narration": "V troskách bývalého města se ozývá šum větru, který nese praskající elektrické výboje. Alex, černovlasý s rozcuchanými vlasy a modrýma očima, vyrazí z temného úkrytu v tmavomodré bundě se svítícími modrými prvky. V ruce svírá futuristický meč, jehož čepel se rozzáří jako poslední paprsek naděje. V dálce se objeví obří stín – mutantní kolos, který pohlcuje zbytky energie z okolí. Alex se s ním vrhá do boje, meč zasahuje křehké struktury tvoru, ale kolos se brání bleskovým výbojem. V poslední vteřině, kdy se zdá, že vše je ztraceno, Alex využije své černé rukavice k přesměrování energie do svého meče a vytvoří oslepující výbuch, který kolosa rozpráší na prach. Město zůstane tiché, ale v dálce se rozsvítí první paprsek nového světla, který naznačuje nový začátek.",
-  "action": "Alex běží skrz rozpadlé ulice, jeho kroky se ozývají na rozbitém betonu. Kamera sleduje detaily: rozcuchané černé vlasy, modré oči, svítící modré linie na bundě a futuristický meč, který se blyští. Na horizontu se zvedá temná silueta mutanta. Alex se postaví čelem k obrovskému tvorovi, v rukou svírá meč a černé rukavice se rozsvítí. V rychlých střizích se meč setkává s kůží kolosa, výboje se rozbíhají po šíři. Alex přepíná energii přes rukavice, meč vyzařuje intenzivní modrou záři a exploduje, roztříští mutanta. Poslední záběr ukazuje Alexovo tvář, jak se rozsvítí nadějí, a v pozadí se objeví první paprsek slunce, který proráží šedé mraky."
+  "title": "Stínové Světlo",
+  "genre": "Dobrodruzstvi",
+  "style": "Photorealistic CGI",
+  "character": "Alex, messy black hair, blue eyes, dark blue jacket with glowing blue elements, black gloves and futuristic sword. Maintain identical character appearance.",
+  "aspect_ratio": "9:16",
+  "duration": 40,
+  "narration": "Alex stojí na útesu, odkud vidí záhadný pulsující portál. Portál se rozsvítí a Alex se rozhodne vstoupit do neznáma. Jakmile vstoupí, ocitne se v temném, zamlženém prostoru. Z temnoty se vynoří stínová bytost, připravená ho napadnout. Alex využije energii meče a vytvoří světelný štít. S posledním úderem rozbije Alex temnotu a stínová bytost zmizí. Alex se vrací na útes, portál se uzavírá a on ví, že jeho světlo ochraňuje celý svět.",
+  "action": "Alex najde pulsující portál, vstoupí do neznámého prostoru, čelí stínové entitě, použije svůj futuristický meč k rozbití temnoty a unikne zpět do reality s nově získanou silou.",
+  "music_prompt": "Epic hybrid orchestral track with synth arpeggios, pulsing bass, and heroic brass, building tension then resolving with uplifting melody.",
+  "scenes": [
+    {
+      "id": 1,
+      "duration": 5,
+      "narration": "Alex stojí na útesu, odkud vidí záhadný pulsující portál.",
+      "image_prompt": "Vertical 9:16 photorealistic CGI of a rugged cliff at dawn, neon-lit canyon below, a glowing blue portal hovering in the distance, Alex with messy black hair, blue eyes, dark blue jacket with glowing blue elements, black gloves, holding a futuristic sword that emits a faint blue light.",
+      "negative_prompt": "blurry, distorted, watermark, text",
+      "animation_prompt": "Alex slowly turns his head, hair fluttering in wind, sword humming softly, portal pulses rhythmically.",
+      "camera": "Slow dolly left to right across the cliff edge, ending with a slight tilt up to the portal.",
+      "lighting": "Soft early sunrise orange light mixed with cool blue glow from the portal.",
+      "sound_effects": "Gentle wind, distant hum of the portal, faint sword vibration.",
+      "transition": "cut"
+    },
+    {
+      "id": 2,
+      "duration": 6,
+      "narration": "Portál se rozsvítí a Alex se rozhodne vstoupit do neznáma.",
+      "image_prompt": "Close-up of Alex stepping onto a floating stone platform that rises from the cliff, portal expanding, blue energy swirling around his feet, his jacket glowing brighter.",
+      "negative_prompt": "blurry, distorted, watermark, text",
+      "animation_prompt": "Alex lifts his sword, platform lifts, his boots crackle with energy as he walks forward, portal intensifies.",
+      "camera": "Steadicam follow from behind, tracking forward movement toward the portal, then a quick push-in on Alex's face.",
+      "lighting": "Increasing blue illumination from portal, contrast with warm cliff shadows.",
+      "sound_effects": "Rising synth arpeggio, platform activation thrum, sword activation whoosh.",
+      "transition": "cut"
+    },
+    {
+      "id": 3,
+      "duration": 5,
+      "narration": "Jakmile vstoupí, ocitne se v temném, zamlženém prostoru.",
+      "image_prompt": "Alex emerges inside a misty arena with floating stone pillars, dim ambient light, shadows moving along walls, his sword now fully ignited with bright blue flame.",
+      "negative_prompt": "blurry, distorted, watermark, text",
+      "animation_prompt": "Alex lands lightly, dust rises, sword flame flares, his eyes scan the surroundings.",
+      "camera": "Wide aerial shot rotating 360° around Alex, then rapid zoom to his sword.",
+      "lighting": "Cold bluish mist light with occasional shafts of pale white.",
+      "sound_effects": "Echoing footsteps, low rumble of distant thunder, sword ignition crackle.",
+      "transition": "cut"
+    },
+    {
+      "id": 4,
+      "duration": 6,
+      "narration": "Z temnoty se vynoří stínová bytost, připravená ho napadnout.",
+      "image_prompt": "A towering shadow creature materializes from darkness, eyes glowing red, reaching out with elongated claws, Alex adopts a defensive stance.",
+      "negative_prompt": "blurry, distorted, watermark, text",
+      "animation_prompt": "Shadow creature lunges, Alex swings sword in a wide arc, blue blade slicing through mist, sparks fly.",
+      "camera": "Dynamic handheld tracking the clash, rapid cuts between sword slash and creature's movement.",
+      "lighting": "High contrast: bright blue sword light versus deep black shadows, occasional red glints from creature eyes.",
+      "sound_effects": "Clashing metal, deep growl, electric crackle of the blade.",
+      "transition": "cut"
+    },
+    {
+      "id": 5,
+      "duration": 5,
+      "narration": "Alex využije energii meče a vytvoří světelný štít.",
+      "image_prompt": "Alex raises his sword upward, generating a translucent blue shield that expands outward, deflecting dark energy projectiles from the creature.",
+      "negative_prompt": "blurry, distorted, watermark, text",
+      "animation_prompt": "Energy waves ripple from sword, shield forms, dark blasts bounce off with bright flashes.",
+      "camera": "Static frontal shot, then slow pull back to reveal the full shield radius.",
+      "lighting": "Intense blue aura surrounding Alex, shadows receding.",
+      "sound_effects": "High-pitched hum, impact booms as blasts hit the shield.",
+      "transition": "cut"
+    },
+    {
+      "id": 6,
+      "duration": 5,
+      "narration": "S posledním úderem rozbije Alex temnotu a stínová bytost zmizí.",
+      "image_prompt": "Alex thrusts sword forward, a concentrated beam of blue light pierces the creature, which disintegrates into particles that fade away, revealing a clear sky beyond.",
+      "negative_prompt": "blurry, distorted, watermark, text",
+      "animation_prompt": "Sword tip glows, beam shoots, creature shatters, particles swirl and dissipate, Alex remains standing victorious.",
+      "camera": "Low angle shot following the beam to the creature, then upward tilt to the now bright ceiling.",
+      "lighting": "Blinding white-blue flash, then soft natural daylight returning.",
+      "sound_effects": "Powerful whoosh, shattering crack, triumphant chime.",
+      "transition": "cut"
+    },
+    {
+      "id": 7,
+      "duration": 8,
+      "narration": "Alex se vrací na útes, portál se uzavírá a on ví, že jeho světlo ochraňuje celý svět.",
+      "image_prompt": "Alex walks back to the cliff edge, portal closing behind him with a ripple of light, sunrise fully bright, Alex looks toward horizon with determined expression, his jacket glowing faintly.",
+      "negative_prompt": "blurry, distorted, watermark, text",
+      "animation_prompt": "Alex steps forward, portal folds, sunrise intensifies, Alex raises his sword slightly in salute, wind blows his hair.",
+      "camera": "Long tracking shot following Alex from behind to the horizon, ending with a static wide shot of sunrise.",
+      "lighting": "Golden sunrise, warm tones, subtle blue highlights on Alex's gear.",
+      "sound_effects": "Soft orchestral swell, gentle wind, distant birds.",
+      "transition": "cut"
+    }
+  ]
 }
