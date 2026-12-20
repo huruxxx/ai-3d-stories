@@ -2,41 +2,69 @@
 import json
 import os
 import time
+import random
 import urllib.request
 import urllib.error
 
-API_KEY = os.getenv("GEMINI_API_KEY")
-MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
+API_KEY = os.getenv("GROQ_API_KEY")
+MODEL = "openai/gpt-oss-120b"
 
 MAX_ATTEMPTS = 3
 TIMEOUT = 300
 
 if not API_KEY:
-    raise RuntimeError("Chybi GEMINI_API_KEY.")
+    raise RuntimeError("Chybi GROQ_API_KEY.")
 
-url = (
-    "https://generativelanguage.googleapis.com/v1beta/"
-    f"models/{MODEL}:generateContent"
-)
+genres = [
+    "Sci-fi",
+    "Horor",
+    "Fantasy",
+    "Dobrodruzstvi",
+    "Mysteriozni",
+    "Akcni",
+    "Komediální",
+    "Postapokalypticky",
+    "Cyberpunk"
+]
+
+genre = random.choice(genres)
+
+url = "https://api.groq.com/openai/v1/chat/completions"
+
+prompt = f"""
+Vytvor originalni animovany pribeh v cestine.
+Zanr: {genre}.
+Delka videa: 30 az 60 sekund.
+
+Hlavni hrdina se jmenuje Alex.
+Ma cerne rozcuchane vlasy, modre oci,
+tmavomodrou bundu se sviticimi modrymi prvky,
+cerne rukavice a futuristicky mec.
+
+Pribeh musi mit poutavy zacatek,
+napeti, originalni zapletku a konec.
+
+Vrat pouze JSON s klici:
+title, narration, action.
+Vsechny tri hodnoty musi byt text.
+"""
 
 payload = {
-    "contents": [{
-        "parts": [{
-            "text": """
-Vytvor kratky originalni pribeh v cestine pro 3D animaci.
-Hlavni hrdina se jmenuje Alex.
-Ma cerne vlasy, modre oci a tmavomodre obleceni
-se sviticimi modrymi prvky.
-
-Pribeh musi mit zacatek, napeti a konec.
-Vrat pouze platny JSON s klici:
-title, narration, action.
-"""
-        }]
-    }],
-    "generationConfig": {
-        "responseMimeType": "application/json"
-    }
+    "model": MODEL,
+    "messages": [
+        {
+            "role": "system",
+            "content": "Jsi profesionalni scenarista animovanych filmu. Vracej pouze platny JSON."
+        },
+        {
+            "role": "user",
+            "content": prompt
+        }
+    ],
+    "response_format": {
+        "type": "json_object"
+    },
+    "max_completion_tokens": 4096
 }
 
 req = urllib.request.Request(
@@ -44,7 +72,7 @@ req = urllib.request.Request(
     data=json.dumps(payload).encode("utf-8"),
     headers={
         "Content-Type": "application/json",
-        "x-goog-api-key": API_KEY
+        "Authorization": f"Bearer {API_KEY}"
     },
     method="POST"
 )
@@ -52,21 +80,23 @@ req = urllib.request.Request(
 for attempt in range(1, MAX_ATTEMPTS + 1):
     try:
         print(f"Pokus {attempt}/{MAX_ATTEMPTS}")
+        print(f"Model: {MODEL}")
+        print(f"Zanr: {genre}")
 
         with urllib.request.urlopen(
             req, timeout=TIMEOUT
         ) as response:
             result = json.loads(response.read())
 
-        text = result["candidates"][0]["content"]["parts"][0]["text"]
+        text = result["choices"][0]["message"]["content"]
         story = json.loads(text)
 
         if not isinstance(story, dict):
-            raise ValueError("Neplatny format pribehu.")
+            raise ValueError("Neplatny format.")
 
         for key in ["title", "narration", "action"]:
             if not isinstance(story.get(key), str) or not story[key].strip():
-                raise ValueError(f"Chybi platna hodnota: {key}")
+                raise ValueError(f"Chybi hodnota: {key}")
 
         with open("story.json", "w", encoding="utf-8") as file:
             json.dump(story, file, ensure_ascii=False, indent=2)
@@ -75,7 +105,7 @@ for attempt in range(1, MAX_ATTEMPTS + 1):
         break
 
     except urllib.error.HTTPError as error:
-       
+        print(f"HTTP chyba: {error.code}")
         print(error.read().decode("utf-8", errors="replace").replace(API_KEY, "***"))
 
         if error.code not in (408, 429, 500, 502, 503, 504):
