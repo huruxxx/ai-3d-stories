@@ -42,7 +42,7 @@ Vrať pouze JSON s klíči title, narration a action.
         method="POST"
     )
 
-    with urllib.request.urlopen(req, timeout=90) as response:
+    with urllib.request.urlopen(req, timeout=300) as response:
         result = json.loads(response.read())
 
     text = result["candidates"][0]["content"]["parts"][0]["text"]
